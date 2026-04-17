@@ -1,0 +1,92 @@
+// ✅ Ready-to-deploy Next.js page (no external UI dependencies)
+// Place this file in: /app/page.js
+
+import { useState } from "react";
+
+export default function AgriConnectApp() {
+  const [search, setSearch] = useState("");
+
+  return (
+    <div style={{ padding: 20, fontFamily: "Arial" }}>
+      <h1>AgriConnect Dashboard</h1>
+
+      <input
+        placeholder="Search..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        style={{ padding: 10, width: "100%", marginBottom: 20 }}
+      />
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
+
+        {/* AGRONOMIST */}
+        <div style={cardStyle}>
+          <h3>Find Agronomist</h3>
+          <button>Search</button>
+        </div>
+
+        {/* FARMS */}
+        <div style={cardStyle}>
+          <h3>Find Farm</h3>
+          <button>Browse Farms</button>
+        </div>
+
+        {/* FINANCE */}
+        <div style={cardStyle}>
+          <h3>Financial Institutions</h3>
+          <button>Explore</button>
+        </div>
+
+        {/* LEASE */}
+        <div style={cardStyle}>
+          <h3>Lease Land</h3>
+          <button>Find Land</button>
+        </div>
+
+        {/* BOOK CONSULTATION */}
+        <div style={cardStyle}>
+          <h3>Book Consultation</h3>
+          <input placeholder="Name" />
+          <input placeholder="Email" />
+          <input type="date" />
+          <input type="time" />
+          <button>Book</button>
+        </div>
+
+        {/* REQUEST CONSULTATION */}
+        <div style={cardStyle}>
+          <h3>Request Consultation</h3>
+          <input placeholder="Issue" />
+          <input placeholder="Location" />
+          <button>Submit</button>
+        </div>
+
+        {/* AGRO STORE */}
+        <div style={cardStyle}>
+          <h3>Agro Store</h3>
+          <button>Shop</button>
+        </div>
+
+        {/* CLASSROOM */}
+        <div style={cardStyle}>
+          <h3>Classroom</h3>
+          <ul>
+            <li>Plant Disease Management</li>
+            <li>Animal Disease</li>
+            <li>Production Guidelines</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+const cardStyle = {
+  border: "1px solid #ddd",
+  padding: 15,
+  borderRadius: 10,
+  display: "flex",
+  flexDirection: "column",
+  gap: 10
+};
